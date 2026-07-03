@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QPathways Sprint & Sanity Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <span class="logo">QP</span>
+      <div>
+        <h1>Sprint & Sanity Tracker</h1>
+        <p class="subtitle">QPathways Value · Live sync</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span id="liveBadge" class="badge live">● Live</span>
+      <button id="btnDownload" class="btn btn-ghost">⬇ Excel</button>
+      <button id="btnSave" class="btn btn-primary">Save</button>
+    </div>
+  </header>
+
+  <nav class="toolbar">
+    <div class="sprint-tabs" id="sprintTabs"></div>
+    <button id="btnNewSprint" class="btn btn-outline btn-sm">+ New Sprint</button>
+    <div class="filters">
+      <select id="filterQA"><option value="">All QA</option></select>
+      <select id="filterStatus">
+        <option value="">All Status</option>
+        <option value="Done">Done</option>
+        <option value="In Progress">In Progress</option>
+        <option value="empty">Not started</option>
+      </select>
+      <select id="filterModule"><option value="">All Modules</option></select>
+      <input id="filterSearch" type="search" placeholder="Search story / checkpoint…" />
+    </div>
+  </nav>
+
+  <main>
+    <section class="panel panel-stories">
+      <div class="panel-head">
+        <h2>📋 Sprint Stories</h2>
+        <button id="btnAddStory" class="btn btn-outline btn-sm">+ Story</button>
+      </div>
+      <div class="table-wrap">
+        <table id="storiesTable">
+          <thead><tr id="storiesHead"></tr></thead>
+          <tbody id="storiesBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel panel-checkpoints">
+      <div class="panel-head">
+        <h2>✅ Sanity Checkpoints</h2>
+        <button id="btnAddCheckpoint" class="btn btn-outline btn-sm">+ Checkpoint</button>
+      </div>
+      <div class="table-wrap">
+        <table id="checkpointsTable">
+          <thead><tr id="checkpointsHead"></tr></thead>
+          <tbody id="checkpointsBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <dialog id="newSprintDlg">
+    <form method="dialog" id="newSprintForm">
+      <h3>New Sprint Sheet</h3>
+      <label>Sprint name <small>(e.g. Sprint 2026.9)</small></label>
+      <input name="name" required pattern="Sprint \d{4}\.\d+" placeholder="Sprint 2026.9" />
+      <label>Copy stories from</label>
+      <select name="copy_from" id="copyFromSelect"></select>
+      <div class="dlg-actions">
+        <button type="button" class="btn btn-ghost" id="dlgCancel">Cancel</button>
+        <button type="submit" class="btn btn-primary">Create</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
